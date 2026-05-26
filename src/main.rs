@@ -10,7 +10,7 @@ fn main() {
     match args.next() {
         Some(cmd) => match cmd.as_str() {
             "--encode" | "-e" => {
-                let remaining_text: String = args.collect();
+                let remaining_text = args.collect::<Vec<_>>().join(" ");
                 let encoded = BASE64_STANDARD.encode(remaining_text.as_bytes());
                 println!("encoded below");
                 flush();
@@ -24,7 +24,7 @@ fn main() {
                         .expect("failed to decode"),
                 )
                 .expect("failed to parse utf8");
-                println!("encoded below");
+                println!("decoded below");
                 flush();
                 println!("{}", decoded);
             }
